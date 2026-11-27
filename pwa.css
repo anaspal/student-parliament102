@@ -1,0 +1,77 @@
+/* البرلمان الطلابي — واجهة PWA (بانر التثبيت، الإشعارات، نافذة المساعدة)
+   تعتمد على متغيّرات ألوان الموقع نفسها (--surf, --ink, --brand, --pink ...) فتتبع الوضع الفاتح/الداكن تلقائيًا. */
+
+.pwa-lock{overflow:hidden}
+
+/* ---------- زرّ عام ---------- */
+.pwa-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 20px;border-radius:10px;border:1.5px solid var(--brand);background:var(--brand);color:var(--on-brand);font:700 17px/1.4 inherit;font-family:inherit;cursor:pointer;text-decoration:none;transition:transform .2s,box-shadow .25s,opacity .2s}
+.pwa-btn svg{flex:none}
+.pwa-btn:active{transform:scale(.97)}
+.pwa-btn.alt{background:transparent;color:var(--ink);border-color:var(--line)}
+.pwa-btn:focus-visible,.pwa-x:focus-visible,.pwa-foot-btn:focus-visible,.pwa-t-x:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+@media (hover:hover){.pwa-btn:hover{box-shadow:0 10px 20px -12px var(--brand)}.pwa-btn.alt:hover{border-color:var(--pink)}}
+
+.pwa-ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* ---------- بانر التثبيت ---------- */
+.pwa-banner{position:fixed;z-index:38;inset-inline:0;margin-inline:auto;width:min(620px,calc(100% - 24px));bottom:calc(12px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:52px 1fr;gap:6px 14px;align-items:start;padding:16px 16px 14px;background:var(--surf);color:var(--ink);border:1.5px solid var(--ink);border-radius:6px 22px 6px 22px;box-shadow:0 22px 44px -22px rgba(0,0,0,.55);opacity:0;transform:translateY(24px);pointer-events:none;transition:opacity .35s ease,transform .45s cubic-bezier(.2,.7,.2,1)}
+.pwa-banner.pwa-in{opacity:1;transform:none;pointer-events:auto}
+.pwa-banner::before{content:"";position:absolute;inset-inline:0;top:0;height:4px;border-radius:4px 20px 0 0;background:linear-gradient(90deg,var(--pink),var(--olive))}
+.pwa-b-img{grid-row:1 / span 2;width:52px;height:52px;border-radius:14px;border:1px solid var(--line);object-fit:cover}
+.pwa-b-txt{padding-inline-end:34px;min-width:0}
+.pwa-b-txt b{display:block;font-size:19px;line-height:1.4;margin-bottom:2px}
+.pwa-b-txt p{margin:0;color:var(--mute);font-size:16px;line-height:1.7}
+.pwa-b-act{grid-column:2;display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.pwa-x{position:absolute;top:10px;inset-inline-end:10px;width:36px;height:36px;display:grid;place-items:center;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;transition:background .2s}
+.pwa-x:hover{background:var(--line)}
+html.pwa-bn-on body{padding-bottom:var(--pwa-bh,0px)}
+@media (max-width:900px){html.pwa-bn-on #up{margin-bottom:var(--pwa-bh,0px)}}
+@media (max-width:720px){
+  .pwa-banner{bottom:calc(78px + env(safe-area-inset-bottom,0px));grid-template-columns:44px 1fr;padding:14px 14px 12px}
+  .pwa-b-img{width:44px;height:44px;border-radius:12px}
+  .pwa-b-txt b{font-size:18px}.pwa-b-txt p{font-size:15px}
+  .pwa-b-act .pwa-btn{flex:1 1 auto}
+}
+
+/* ---------- الإشعارات ---------- */
+.pwa-toasts{position:fixed;z-index:90;inset-inline:0;margin-inline:auto;top:calc(env(safe-area-inset-top,0px) + 70px);width:min(440px,calc(100% - 24px));display:grid;gap:8px;pointer-events:none}
+.pwa-toast{--pwa-ac:var(--pink);pointer-events:auto;display:grid;grid-template-columns:auto 1fr auto;gap:4px 12px;align-items:start;padding:12px 12px 12px 14px;background:var(--surf);color:var(--ink);border:1px solid var(--line);border-inline-start:5px solid var(--pwa-ac);border-radius:14px;box-shadow:0 16px 34px -18px rgba(0,0,0,.55);font-size:16px;line-height:1.7;opacity:0;transform:translateY(-10px);transition:opacity .3s ease,transform .35s cubic-bezier(.2,.7,.2,1)}
+.pwa-toast.pwa-in{opacity:1;transform:none}
+.pwa-toast.pwa-success{--pwa-ac:var(--olive)}
+.pwa-toast.pwa-warn{--pwa-ac:#d97706}
+.pwa-toast .pwa-ic{color:var(--pwa-ac);margin-top:5px}
+.pwa-t-msg{margin:0;min-width:0}
+.pwa-t-x{width:32px;height:32px;display:grid;place-items:center;padding:0;border-radius:50%;border:0;background:transparent;color:var(--mute);cursor:pointer}
+.pwa-t-x:hover{background:var(--line);color:var(--ink)}
+.pwa-t-act{grid-column:2 / span 2;display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.pwa-t-act .pwa-btn{min-height:40px;padding:6px 16px;font-size:16px}
+
+/* ---------- زر الفوتر ---------- */
+.pwa-foot{padding-block:0 22px;display:flex;flex-wrap:wrap;gap:10px}
+.pwa-foot-btn{display:inline-flex;align-items:center;gap:8px;padding:8px 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:16px;cursor:pointer;transition:border-color .25s,color .25s}
+.pwa-foot-btn .pwa-ic{width:20px;height:20px;color:var(--pink)}
+@media (hover:hover){.pwa-foot-btn:hover{border-color:var(--pink)}}
+
+/* ---------- نافذة المساعدة ---------- */
+.pwa-modal{position:fixed;inset:0;z-index:88;display:grid;place-items:center;padding:16px;background:rgba(10,20,19,.6);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .25s}
+.pwa-modal.pwa-in{opacity:1;pointer-events:auto}
+.pwa-dialog{position:relative;width:min(520px,100%);max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto;background:var(--surf);color:var(--ink);border:1px solid var(--line);border-radius:22px;padding:26px 22px 22px;box-shadow:0 30px 70px -30px rgba(0,0,0,.7);transform:translateY(14px) scale(.98);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.pwa-modal.pwa-in .pwa-dialog{transform:none}
+.pwa-dialog:focus{outline:none}
+.pwa-dialog::before{content:"";position:absolute;inset-inline:0;top:0;height:4px;border-radius:22px 22px 0 0;background:linear-gradient(90deg,var(--pink),var(--olive))}
+.pwa-dialog h2{font-size:26px;margin:0 0 4px;padding-inline-end:40px}
+.pwa-dialog h2::after{display:none}
+.pwa-dlg-lead{margin:0 0 14px;color:var(--mute);font-size:17px;line-height:1.7}
+.pwa-steps{list-style:none;margin:0 0 16px;padding:0;counter-reset:pwa}
+.pwa-steps li{counter-increment:pwa;position:relative;margin:0 0 10px;padding:10px 14px;padding-inline-start:54px;background:var(--bg);border:1px solid var(--line);border-radius:14px;font-size:17px;line-height:1.7}
+.pwa-steps li::before{content:counter(pwa);position:absolute;inset-inline-start:12px;top:10px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--brand);color:var(--on-brand);font:700 16px/1 system-ui,sans-serif}
+.pwa-steps .pwa-ic{display:inline-block;vertical-align:-5px;margin-inline:2px;color:var(--pink)}
+.pwa-dlg-note{margin:0 0 14px;padding:10px 14px;border-radius:12px;background:var(--olive-soft);font-size:15.5px;line-height:1.7}
+.pwa-dlg-act{display:flex;flex-wrap:wrap;gap:10px}
+.pwa-modal .pwa-x{top:16px}
+
+@media (prefers-reduced-motion:reduce){
+  .pwa-banner,.pwa-toast,.pwa-modal,.pwa-dialog,.pwa-btn,.pwa-x{transition:none!important}
+  .pwa-banner,.pwa-toast,.pwa-dialog{transform:none!important}
+}
+@media print{.pwa-banner,.pwa-toasts,.pwa-foot,.pwa-modal{display:none!important}}

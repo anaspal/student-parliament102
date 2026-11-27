@@ -1,0 +1,367 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "parliament": {
+      ".read": true,
+      ".write": "auth != null && auth.uid === 'MA8e2FVJ3EVa4KTHpceKaJYTEjl1'",
+      "news": {
+        "$id": {
+          ".write": "auth != null && root.child('heads').child(auth.uid).child('g').exists()"
+        }
+      },
+      "events": {
+        "$id": {
+          ".write": "auth != null && root.child('heads').child(auth.uid).child('g').exists() && (!newData.exists() || newData.child('committee').val() === root.child('heads').child(auth.uid).child('g').val()) && (!data.exists() || data.child('committee').val() === root.child('heads').child(auth.uid).child('g').val())"
+        }
+      },
+      "plans": {
+        "$id": {
+          ".write": "auth != null && root.child('heads').child(auth.uid).child('g').exists() && (!newData.exists() || newData.child('committee').val() === root.child('heads').child(auth.uid).child('g').val()) && (!data.exists() || data.child('committee').val() === root.child('heads').child(auth.uid).child('g').val())",
+          "status": {
+            ".write": "auth != null && (auth.uid === 'MA8e2FVJ3EVa4KTHpceKaJYTEjl1' || root.child('heads').child(auth.uid).child('g').val() === 'presidency')",
+            ".validate": "newData.isString() && newData.val().length <= 40 && (newData.val() !== 'معتمدة' || (auth != null && (auth.uid === 'MA8e2FVJ3EVa4KTHpceKaJYTEjl1' || root.child('heads').child(auth.uid).child('g').val() === 'presidency')))"
+          }
+        }
+      },
+      "gallery": {
+        "$id": {
+          ".write": "auth != null && root.child('heads').child(auth.uid).child('g').exists() && (!newData.exists() || newData.child('committee').val() === root.child('heads').child(auth.uid).child('g').val()) && (!data.exists() || data.child('committee').val() === root.child('heads').child(auth.uid).child('g').val())"
+        }
+      },
+      "members": {
+        "$id": {
+          ".write": "auth != null && root.child('heads').child(auth.uid).child('m').val() === $id && data.exists() && newData.exists() && newData.child('role').val() === data.child('role').val()",
+          ".validate": "newData.hasChildren(['name','role'])",
+          "name": {
+            ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 80"
+          },
+          "photo": {
+            ".validate": "newData.isString() && newData.val().length < 600000"
+          },
+          "av": {
+            ".validate": "newData.val() === 'free' || newData.val() === 'busy'"
+          },
+          "from": {
+            ".validate": "newData.isString() && newData.val().matches(/^[0-2][0-9]:[0-5][0-9]$/)"
+          },
+          "to": {
+            ".validate": "newData.isString() && newData.val().matches(/^[0-2][0-9]:[0-5][0-9]$/)"
+          },
+          "note": {
+            ".validate": "newData.isString() && newData.val().length <= 80"
+          }
+        }
+      },
+      "replies": {
+        "$id": {
+          ".write": "auth != null && root.child('heads').child(auth.uid).child('g').exists() && !data.exists() && newData.exists()",
+          "by": {
+            ".validate": "newData.isString() && newData.val().length <= 120"
+          }
+        }
+      },
+      "reports": {
+        "$id": {
+          ".write": "auth != null && root.child('heads').child(auth.uid).child('g').exists()"
+        }
+      },
+      "polls": {
+        "$id": {
+          ".write": "auth != null && root.child('heads').child(auth.uid).child('g').exists()"
+        }
+      },
+      "achievements": {
+        "$id": {
+          ".write": "auth != null && root.child('heads').child(auth.uid).child('g').exists()"
+        }
+      },
+      "stats": {
+        "received": {
+          ".write": "newData.isNumber() && newData.val() === (data.exists() ? data.val() + 1 : 1)",
+          ".validate": "newData.isNumber() && newData.val() >= 0"
+        },
+        "replied": {
+          ".write": "auth != null && root.child('heads').child(auth.uid).child('g').exists() && newData.isNumber() && newData.val() === (data.exists() ? data.val() + 1 : 1)",
+          ".validate": "newData.isNumber() && newData.val() >= 0"
+        }
+      },
+      "settings": {
+        "hc": {
+          ".validate": "newData.isString() && newData.val().length <= 300"
+        }
+      },
+      "lessons": {
+        "$id": {
+          ".write": "auth != null && root.child('heads').child(auth.uid).child('g').exists()"
+        }
+      }
+    },
+    "heads": {
+      ".read": "auth != null && auth.uid === 'MA8e2FVJ3EVa4KTHpceKaJYTEjl1'",
+      ".write": "auth != null && auth.uid === 'MA8e2FVJ3EVa4KTHpceKaJYTEjl1'",
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".validate": "newData.hasChildren(['g'])",
+        "g": {
+          ".validate": "newData.val() === 'presidency' || newData.val() === 'dep1f' || newData.val() === 'dep1m' || newData.val() === 'dep2f' || newData.val() === 'dep2m' || newData.val() === 'secretary' || newData.val() === 'media' || newData.val() === 'advocacy' || newData.val() === 'culture'"
+        },
+        "m": {
+          ".validate": "newData.isString() && newData.val().length <= 40"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "messages": {
+      ".read": "auth != null && (auth.uid === 'MA8e2FVJ3EVa4KTHpceKaJYTEjl1' || root.child('heads').child(auth.uid).exists())",
+      ".write": "auth != null && auth.uid === 'MA8e2FVJ3EVa4KTHpceKaJYTEjl1'",
+      "$id": {
+        ".write": "!data.exists() && newData.exists()",
+        ".validate": "newData.hasChildren(['type','text','at'])",
+        "type": {
+          ".validate": "newData.val() === 'اقتراح' || newData.val() === 'شكوى' || newData.val() === 'طلب'"
+        },
+        "text": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 1000"
+        },
+        "name": {
+          ".validate": "newData.isString() && newData.val().length <= 60"
+        },
+        "at": {
+          ".validate": "newData.isNumber()"
+        },
+        "code": {
+          ".validate": "newData.isString() && newData.val().length === 9"
+        },
+        "replied": {
+          ".write": "auth != null && root.child('heads').child(auth.uid).child('g').exists()",
+          ".validate": "newData.isBoolean()"
+        },
+        "repliedBy": {
+          ".write": "auth != null && root.child('heads').child(auth.uid).child('g').exists()",
+          ".validate": "newData.isString() && newData.val().length <= 120"
+        },
+        "sec": {
+          ".validate": "newData.isString() && newData.val().length <= 30"
+        },
+        "$other": {
+          ".validate": false
+        },
+        "status": {
+          ".write": "auth != null && root.child('heads').child(auth.uid).child('g').exists()",
+          ".validate": "newData.val() === 'قيد الدراسة' || newData.val() === 'تم التنفيذ' || newData.val() === 'تعذّر التنفيذ' || newData.val() === 'تم القبول' || newData.val() === 'غير مقبول'"
+        }
+      },
+      ".indexOn": [
+        "at"
+      ]
+    },
+    "answers": {
+      ".read": false,
+      ".write": "auth != null && auth.uid === 'MA8e2FVJ3EVa4KTHpceKaJYTEjl1'",
+      "$code": {
+        ".read": true,
+        ".validate": "newData.hasChildren(['text','at'])",
+        "text": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 1500"
+        },
+        "at": {
+          ".validate": "newData.isNumber()"
+        },
+        ".write": "auth != null && root.child('heads').child(auth.uid).child('g').exists()",
+        "by": {
+          ".validate": "newData.isString() && newData.val().length <= 120"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "chatusers": {
+      ".read": "auth != null && (auth.uid === 'MA8e2FVJ3EVa4KTHpceKaJYTEjl1' || root.child('heads').child(auth.uid).exists())",
+      "$uid": {
+        ".write": "auth != null && (auth.uid === 'MA8e2FVJ3EVa4KTHpceKaJYTEjl1' || (auth.uid === $uid && root.child('heads').child(auth.uid).exists()))",
+        ".validate": "newData.hasChildren(['n'])",
+        "n": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 60"
+        },
+        "m": {
+          ".validate": "newData.isString() && newData.val().length <= 40 && (auth.uid === 'MA8e2FVJ3EVa4KTHpceKaJYTEjl1' || newData.val() === root.child('heads').child(auth.uid).child('m').val())"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "chat": {
+      "room": {
+        ".read": "auth != null && (auth.uid === 'MA8e2FVJ3EVa4KTHpceKaJYTEjl1' || root.child('heads').child(auth.uid).exists())",
+        ".indexOn": [
+          "at"
+        ],
+        "$id": {
+          ".write": "auth != null && ((auth.uid === 'MA8e2FVJ3EVa4KTHpceKaJYTEjl1' && !newData.exists()) || ((auth.uid === 'MA8e2FVJ3EVa4KTHpceKaJYTEjl1' || root.child('heads').child(auth.uid).exists()) && (data.exists() ? (data.child('u').val() === auth.uid && (!newData.exists() || (newData.child('u').val() === auth.uid && newData.child('at').val() === data.child('at').val()))) : newData.child('u').val() === auth.uid)))",
+          ".validate": "newData.hasChildren(['u','n','at']) && (newData.hasChild('t') || newData.hasChild('imgs'))",
+          "u": {
+            ".validate": "newData.val() === auth.uid"
+          },
+          "n": {
+            ".validate": "newData.isString() && newData.val().length <= 60"
+          },
+          "t": {
+            ".validate": "newData.isString() && newData.val().length <= 1000"
+          },
+          "at": {
+            ".validate": "newData.isNumber()"
+          },
+          "imgs": {
+            "$i": {
+              ".validate": "$i.matches(/^[0-9]$/) && newData.isString() && newData.val().beginsWith('data:image/') && newData.val().length < 250000"
+            }
+          },
+          "$other": {
+            ".validate": false
+          },
+          "ed": {
+            ".validate": "newData.isNumber()"
+          }
+        }
+      }
+    },
+    "dm": {
+      "$pair": {
+        ".read": "auth != null && (auth.uid === 'MA8e2FVJ3EVa4KTHpceKaJYTEjl1' || ($pair.contains(auth.uid) && root.child('heads').child(auth.uid).exists()))",
+        ".indexOn": [
+          "at"
+        ],
+        "$id": {
+          ".write": "auth != null && ((auth.uid === 'MA8e2FVJ3EVa4KTHpceKaJYTEjl1' && !newData.exists()) || ($pair.contains(auth.uid) && (auth.uid === 'MA8e2FVJ3EVa4KTHpceKaJYTEjl1' || root.child('heads').child(auth.uid).exists()) && (data.exists() ? (data.child('u').val() === auth.uid && (!newData.exists() || (newData.child('u').val() === auth.uid && newData.child('at').val() === data.child('at').val()))) : newData.child('u').val() === auth.uid)))",
+          ".validate": "newData.hasChildren(['u','n','at']) && (newData.hasChild('t') || newData.hasChild('imgs'))",
+          "u": {
+            ".validate": "newData.val() === auth.uid"
+          },
+          "n": {
+            ".validate": "newData.isString() && newData.val().length <= 60"
+          },
+          "t": {
+            ".validate": "newData.isString() && newData.val().length <= 1000"
+          },
+          "at": {
+            ".validate": "newData.isNumber()"
+          },
+          "imgs": {
+            "$i": {
+              ".validate": "$i.matches(/^[0-9]$/) && newData.isString() && newData.val().beginsWith('data:image/') && newData.val().length < 250000"
+            }
+          },
+          "$other": {
+            ".validate": false
+          },
+          "ed": {
+            ".validate": "newData.isNumber()"
+          }
+        }
+      }
+    },
+    "media": {
+      ".read": false,
+      "$id": {
+        ".read": true,
+        ".write": "auth != null && (auth.uid === 'MA8e2FVJ3EVa4KTHpceKaJYTEjl1' || (root.child('heads').child(auth.uid).exists() && (!data.exists() || data.child('u').val() === auth.uid)))",
+        ".validate": "newData.hasChildren(['d','u'])",
+        "d": {
+          ".validate": "newData.isString() && newData.val().beginsWith('data:audio/') && newData.val().length < 2800000"
+        },
+        "u": {
+          ".validate": "newData.val() === auth.uid"
+        },
+        "at": {
+          ".validate": "newData.isNumber()"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "status": {
+      ".read": false,
+      ".write": "auth != null && auth.uid === 'MA8e2FVJ3EVa4KTHpceKaJYTEjl1'",
+      "$code": {
+        ".read": true,
+        ".write": "auth != null && root.child('heads').child(auth.uid).child('g').exists()",
+        ".validate": "newData.hasChildren(['s','at'])",
+        "s": {
+          ".validate": "newData.val() === 'قيد الدراسة' || newData.val() === 'تم التنفيذ' || newData.val() === 'تعذّر التنفيذ' || newData.val() === 'تم القبول' || newData.val() === 'غير مقبول'"
+        },
+        "at": {
+          ".validate": "newData.isNumber()"
+        },
+        "by": {
+          ".validate": "newData.isString() && newData.val().length <= 120"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "votes": {
+      "$poll": {
+        ".read": true,
+        ".write": "auth != null && auth.uid === 'MA8e2FVJ3EVa4KTHpceKaJYTEjl1' && !newData.exists()",
+        "$key": {
+          ".write": "!data.exists() && newData.exists() && root.child('parliament').child('polls').child($poll).exists() && root.child('parliament').child('polls').child($poll).child('state').val() !== 'closed'",
+          ".validate": "$key.matches(/^[A-Za-z0-9]+$/) && $key.length >= 12 && $key.length <= 40 && newData.isNumber() && newData.val() >= 0 && newData.val() < 8"
+        }
+      }
+    },
+    "applications": {
+      ".read": "auth != null && (auth.uid === 'MA8e2FVJ3EVa4KTHpceKaJYTEjl1' || root.child('heads').child(auth.uid).exists())",
+      ".write": "auth != null && auth.uid === 'MA8e2FVJ3EVa4KTHpceKaJYTEjl1'",
+      ".indexOn": [
+        "at"
+      ],
+      "$id": {
+        ".write": "!data.exists() && newData.exists()",
+        ".validate": "newData.hasChildren(['kind','committee','text','at','code'])",
+        "kind": {
+          ".validate": "newData.val() === 'انضمام' || newData.val() === 'مبادرة'"
+        },
+        "committee": {
+          ".validate": "newData.val() === 'media' || newData.val() === 'advocacy' || newData.val() === 'culture' || newData.val() === 'any'"
+        },
+        "text": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 1000"
+        },
+        "name": {
+          ".validate": "newData.isString() && newData.val().length <= 60"
+        },
+        "sec": {
+          ".validate": "newData.isString() && newData.val().length <= 30"
+        },
+        "at": {
+          ".validate": "newData.isNumber()"
+        },
+        "code": {
+          ".validate": "newData.isString() && newData.val().length === 9"
+        },
+        "replied": {
+          ".write": "auth != null && root.child('heads').child(auth.uid).child('g').exists()",
+          ".validate": "newData.isBoolean()"
+        },
+        "repliedBy": {
+          ".write": "auth != null && root.child('heads').child(auth.uid).child('g').exists()",
+          ".validate": "newData.isString() && newData.val().length <= 120"
+        },
+        "status": {
+          ".write": "auth != null && root.child('heads').child(auth.uid).child('g').exists()",
+          ".validate": "newData.val() === 'قيد الدراسة' || newData.val() === 'تم التنفيذ' || newData.val() === 'تعذّر التنفيذ' || newData.val() === 'تم القبول' || newData.val() === 'غير مقبول'"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    }
+  }
+}
